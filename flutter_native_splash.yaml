@@ -1,0 +1,11 @@
+flutter_native_splash:
+  image: "assets/images/splash_images/icon.png"
+  icon_background_color: "#514EB7"
+  color: "#514EB7"
+  branding: "assets/images/splash_images/text.png"
+  
+  android_12:
+    image: "assets/images/splash_images/icon.png"
+    icon_background_color: "#514EB7"
+    color: "#514EB7"
+    branding: "assets/images/splash_images/text.png"
