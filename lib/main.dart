@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:lamastore/core/di/di.dart';
 import 'package:lamastore/core/routing/app_router.dart';

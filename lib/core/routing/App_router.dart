@@ -10,7 +10,9 @@ import 'package:lamastore/features/Auth/view/register_view.dart';
 import 'package:lamastore/features/Auth/view/verification_view.dart';
 import 'package:lamastore/features/main_layout/logic/main_layout_controller.dart';
 import 'package:lamastore/features/main_layout/view/main_lay_out_view.dart';
+import 'package:lamastore/features/welcome_page/logic/image_index_provider.dart';
 import 'package:lamastore/features/welcome_page/view/welcome_page_view.dart';
+import 'package:provider/provider.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -20,7 +22,10 @@ class AppRouter {
           final user = FirebaseAuth.instance.currentUser;
           if (user == null) {
             return MaterialPageRoute(
-              builder: (_) => const WelcomePageView(),
+              builder: (_) => ChangeNotifierProvider(
+                create: (context) => SliderIndexProvider(),
+                child: const WelcomePageView(),
+              ),
               settings: const RouteSettings(name: Routes.welcomePageRoute),
             );
           } else if (user.emailVerified) {
@@ -37,7 +42,12 @@ class AppRouter {
           }
         }
       case Routes.welcomePageRoute:
-        return MaterialPageRoute(builder: (_) => const WelcomePageView());
+        return MaterialPageRoute(
+          builder: (_) => ChangeNotifierProvider(
+            create: (context) => SliderIndexProvider(),
+            child: const WelcomePageView(),
+          ),
+        );
       case Routes.registerRoute:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
