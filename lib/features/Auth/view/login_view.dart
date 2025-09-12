@@ -58,7 +58,7 @@ class LoginView extends StatelessWidget {
                       // Navigate to home or show success message
                       Navigator.pushNamedAndRemoveUntil(
                         context,
-                        Routes.homeroute,
+                        Routes.mainLayoutRoute,
                         (route) => false,
                       );
                     }

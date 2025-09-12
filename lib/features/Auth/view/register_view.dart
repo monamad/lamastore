@@ -48,7 +48,7 @@ class RegisterView extends StatelessWidget {
                     } else if (state is AuthSuccess) {
                       Navigator.pushNamedAndRemoveUntil(
                         context,
-                        Routes.homeroute,
+                        Routes.mainLayoutRoute,
                         (route) => false,
                       );
                     }

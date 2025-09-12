@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -7,13 +8,35 @@ import 'package:lamastore/features/Auth/logic/cubit/auth_cubit.dart';
 import 'package:lamastore/features/Auth/view/login_view.dart';
 import 'package:lamastore/features/Auth/view/register_view.dart';
 import 'package:lamastore/features/Auth/view/verification_view.dart';
-import 'package:lamastore/features/main_layout/view/home_view.dart';
+import 'package:lamastore/features/main_layout/logic/main_layout_controller.dart';
+import 'package:lamastore/features/main_layout/view/main_lay_out_view.dart';
 import 'package:lamastore/features/welcome_page/view/welcome_page_view.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      case Routes.welcomePageroute:
+      case Routes.initialRoute:
+        {
+          final user = FirebaseAuth.instance.currentUser;
+          if (user == null) {
+            return MaterialPageRoute(
+              builder: (_) => const WelcomePageView(),
+              settings: const RouteSettings(name: Routes.welcomePageRoute),
+            );
+          } else if (user.emailVerified) {
+            return MaterialPageRoute(
+              builder: (_) =>
+                  MainLayOutView(controller: MainLayoutController()),
+              settings: const RouteSettings(name: Routes.mainLayoutRoute),
+            );
+          } else {
+            return MaterialPageRoute(
+              builder: (_) => const VerificationView(),
+              settings: const RouteSettings(name: Routes.verificationRoute),
+            );
+          }
+        }
+      case Routes.welcomePageRoute:
         return MaterialPageRoute(builder: (_) => const WelcomePageView());
       case Routes.registerRoute:
         return MaterialPageRoute(
@@ -39,8 +62,10 @@ class AppRouter {
             child: const VerificationView(),
           ),
         );
-      case Routes.homeroute:
-        return MaterialPageRoute(builder: (_) => const HomeView());
+      case Routes.mainLayoutRoute:
+        return MaterialPageRoute(
+          builder: (_) => MainLayOutView(controller: MainLayoutController()),
+        );
       default:
         return MaterialPageRoute(
           builder: (_) =>
