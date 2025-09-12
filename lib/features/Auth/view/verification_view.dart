@@ -15,7 +15,7 @@ class VerificationView extends StatelessWidget {
         if (state is AuthSuccess) {
           Navigator.pushNamedAndRemoveUntil(
             context,
-            Routes.homeroute,
+            Routes.mainLayoutRoute,
             (route) => false,
           );
         } else if (state is VerificationFailed) {
